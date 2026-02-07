@@ -94,6 +94,8 @@ function App() {
               <Route path="/signup" element={<SignupPage />} />
               <Route path="/test-series" element={<TestSeriesPage />} />
               <Route path="/test-series/:id" element={<TestSeriesDetailsPage />} />
+              <Route path="/dashboard/market/test-series/:id" element={<TestSeriesDetailsPage />} />
+
               <Route path="/pyqs" element={<PYQsDiscoveryPage />} />
               <Route path="/pyqs/:id" element={<PYQDetailsPage />} />
               <Route path="/resources" element={<FreeResourcesPage />} />
@@ -110,6 +112,7 @@ function App() {
                   <Route path="/dashboard" element={<StudentDashboard />} />
                   <Route path="/dashboard/tests" element={<StudentTestsPage />} />
                   <Route path="/dashboard/market" element={<StudentMarketPage />} />
+                  
                   <Route path="/dashboard/pyqs" element={<StudentPYQsPage />} />
                   <Route path="/dashboard/resources" element={<StudentResourcesPage />} />
                   <Route path="/dashboard/analytics" element={<StudentAnalyticsPage />} />
