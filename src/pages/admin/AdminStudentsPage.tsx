@@ -197,7 +197,7 @@ const AdminStudentsPage = () => {
                     </button>
                     <button
                         onClick={() => setIsInviteModalOpen(true)}
-                        className="px-4 py-2 bg-blue-600 text-white font-medium rounded-xl hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/20"
+                        className="px-4 py-2 bg-green-600 text-white font-medium rounded-xl hover:bg-green-700 transition-colors shadow-lg shadow-blue-500/20"
                     >
                         Invite Student
                     </button>
@@ -213,7 +213,7 @@ const AdminStudentsPage = () => {
                             placeholder="Search by name, email..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500"
+                            className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-green-100"
                         />
                     </div>
                     <div className="flex gap-2">
@@ -244,7 +244,7 @@ const AdminStudentsPage = () => {
                             {isLoading ? (
                                 <tr>
                                     <td colSpan={5} className="py-12 text-center">
-                                        <Loader2 className="animate-spin inline text-blue-600" size={32} />
+                                        <Loader2 className="animate-spin inline text-green-600" size={32} />
                                     </td>
                                 </tr>
                             ) : filteredStudents.length === 0 ? (
@@ -491,7 +491,7 @@ const AdminStudentsPage = () => {
                                     <button
                                         type="submit"
                                         disabled={isSubmittingInvite}
-                                        className="flex-1 px-4 py-2 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/20 disabled:opacity-50"
+                                        className="flex-1 px-4 py-2 bg-green-600 text-white font-bold rounded-xl hover:bg-green-700 transition-colors shadow-lg shadow-blue-500/20 disabled:opacity-50"
                                     >
                                         {isSubmittingInvite ? 'Adding...' : 'Add Student'}
                                     </button>
@@ -536,7 +536,7 @@ const AdminStudentsPage = () => {
                                         required
                                         value={editingStudent.email}
                                         onChange={(e) => setEditingStudent({ ...editingStudent, email: e.target.value })}
-                                        className="w-full px-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500"
+                                        className="w-full px-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:border-green-200"
                                         placeholder="student@example.com"
                                     />
                                 </div>
@@ -551,7 +551,7 @@ const AdminStudentsPage = () => {
                                     <button
                                         type="submit"
                                         disabled={isSubmittingInvite}
-                                        className="flex-1 px-4 py-2 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/20 disabled:opacity-50"
+                                        className="flex-1 px-4 py-2 bg-green-600 text-white font-bold rounded-xl hover:bg-green-700 transition-colors shadow-lg shadow-blue-500/20 disabled:opacity-50"
                                     >
                                         {isSubmittingInvite ? 'Saving...' : 'Save Changes'}
                                     </button>

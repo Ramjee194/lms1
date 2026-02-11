@@ -17,7 +17,7 @@ const Navbar = () => {
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
-
+ 
     const navItems = [
         { label: 'Home', path: '/' },
         { label: 'Test Series', path: '/test-series' },
@@ -39,7 +39,7 @@ const Navbar = () => {
                     {/* Logo (Left) */}
                     <div className="flex items-center gap-3 cursor-pointer z-10" onClick={() => navigate('/')}>
                         <img src={logo} alt="Examinantt Logo" className="h-10 w-auto rounded-lg" />
-                        <span className="text-2xl font-bold text-[#0B4F97] tracking-tight font-display">
+                        <span className="text-2xl font-bold text-amber-700 tracking-tight font-display">
                             Examinantt
                         </span>
                     </div>
@@ -71,12 +71,7 @@ const Navbar = () => {
                         >
                             Login
                         </button>
-                        <button
-                            onClick={() => navigate('/signup')}
-                            className="bg-[#1D64D0] hover:bg-blue-700 text-white border border-[#1D64D0] px-6 py-2 rounded-full text-sm font-semibold shadow-sm transition-all duration-200 hover:shadow-md"
-                        >
-                            Sign up
-                        </button>
+                       
                     </div>
 
                     {/* Mobile Menu Button */}
@@ -93,7 +88,7 @@ const Navbar = () => {
 
             {/* Mobile Menu Dropdown */}
             <div
-                className={`md:hidden absolute top-full left-0 w-full bg-[#F0F6FF] border-b border-blue-100 shadow-lg transition-all duration-300 ease-in-out transform origin-top ${mobileMenuOpen ? 'opacity-100 scale-y-100' : 'opacity-0 scale-y-0 pointer-events-none'
+                className={`md:hidden absolute top-full left-0 w-full bg-white border-b border-blue-100 shadow-lg transition-all duration-300 ease-in-out transform origin-top ${mobileMenuOpen ? 'opacity-100 scale-y-100' : 'opacity-0 scale-y-0 pointer-events-none'
                     }`}
             >
                 <div className="px-4 py-6 space-y-3">
@@ -105,8 +100,8 @@ const Navbar = () => {
                                 setMobileMenuOpen(false);
                             }}
                             className={`block w-full text-left px-4 py-3 rounded-lg text-base font-semibold transition-colors ${isActive(item.path)
-                                ? 'bg-blue-100 text-[#1D64D0]'
-                                : 'text-slate-600 hover:text-[#1D64D0] hover:bg-blue-50'
+                                ? 'bg-blue-100 text-slate-800'
+                                : 'text-slate-600 hover:text-slate-700 hover:bg-blue-50'
                                 }`}
                         >
                             {item.label}
@@ -115,13 +110,13 @@ const Navbar = () => {
                     <div className="pt-4 mt-2 border-t border-blue-200 flex flex-col gap-3">
                         <button
                             onClick={() => navigate('/login')}
-                            className="w-full bg-white text-[#1D64D0] border border-[#1D64D0] font-semibold py-2.5 rounded-full transition-colors"
+                            className="w-full bg-gray-100 text-slate-900   font-semibold py-2.5 rounded-full transition-colors"
                         >
                             Login
                         </button>
                         <button
                             onClick={() => navigate('/signup')}
-                            className="w-full bg-[#1D64D0] text-white font-semibold py-2.5 rounded-full shadow-sm hover:bg-blue-700 transition-all"
+                            className="w-full bg-amber-600 text-white font-semibold py-2.5 rounded-full shadow-sm hover:bg-amber-700 transition-all"
                         >
                             Sign up
                         </button>

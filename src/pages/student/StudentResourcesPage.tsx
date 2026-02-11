@@ -150,7 +150,7 @@ const StudentResourcesPage = () => {
         >
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div>
-                    <h1 className="text-2xl font-bold text-slate-800">Study Resources</h1>
+                    <h1 className="text-2xl font-bold text-slate-900">Study Resources</h1>
                     <p className="text-slate-500 mt-1">Access notes, video lectures, and reference materials.</p>
                 </div>
             </div>
@@ -164,7 +164,7 @@ const StudentResourcesPage = () => {
                         placeholder="Search topics, notes..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500"
+                        className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:border-green-500"
                     />
                 </div>
                 <div className="flex gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
@@ -173,7 +173,7 @@ const StudentResourcesPage = () => {
                             key={cat}
                             onClick={() => setSelectedCategory(cat)}
                             className={`px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-colors ${selectedCategory === cat
-                                ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20'
+                                ? 'bg-green-600 text-white shadow-lg shadow-blue-500/20'
                                 : 'bg-slate-50 text-slate-600 hover:bg-slate-100'
                                 }`}
                         >

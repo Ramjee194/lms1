@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Search, Loader2 } from "lucide-react";
+import { Search, Loader2, LogIn } from "lucide-react";
 import { db } from "../../firebase";
 import {
   collection,
@@ -12,12 +12,12 @@ import type { TestSeries } from "../../types/test.types";
 import { getAllTestSeries } from "../../services/testSeriesService";
 import TestSeriesCard from "../../components/landing/TestSeriesCard";
 import { useNavigate } from "react-router-dom";
+import { FaCheck } from "react-icons/fa";
 
 const StudentMarketPage = () => {
   const navigate = useNavigate();
   const [series, setSeries] = useState<TestSeries[]>([]);
 
- 
   const authContext = useAuth();
   const currentUser = authContext?.currentUser;
   const [tests, setTests] = useState<TestSeries[]>([]);
@@ -27,21 +27,22 @@ const StudentMarketPage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
+  
 
   const loadRazorpay = () => {
-  return new Promise((resolve) => {
-    if ((window as any).Razorpay) {
-      resolve(true);
-      return;
-    }
+    return new Promise((resolve) => {
+      if ((window as any).Razorpay) {
+        resolve(true);
+        return;
+      }
 
-    const script = document.createElement("script");
-    script.src = "https://checkout.razorpay.com/v1/checkout.js";
-    script.onload = () => resolve(true);
-    script.onerror = () => resolve(false);
-    document.body.appendChild(script);
-  });
-};
+      const script = document.createElement("script");
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+      script.onload = () => resolve(true);
+      script.onerror = () => resolve(false);
+      document.body.appendChild(script);
+    });
+  };
 
   // Fetch Tests (Real Data)
   useEffect(() => {
@@ -94,84 +95,86 @@ const StudentMarketPage = () => {
   }, []);
 
   const handleBuy = async (series: TestSeries) => {
-  if (!currentUser) {
-    navigate("/login");
-    return;
-  }
-
-  // Already purchased → go to details page
-  if (purchasedTestIds.has(series.id)) {
-    navigate(`/dashboard/market/test-series/${series.id}`);
-    return;
-  }
-
-  // FREE SERIES → Direct enroll
-  if (series.pricing?.type === "free") {
-    try {
-      await addDoc(collection(db, "users", currentUser.uid, "purchases"), {
-        seriesId: series.id,
-        type: "series",
-        seriesTitle: series.name,
-        category: series.examCategory,
-        price: 0,
-        purchaseDate: serverTimestamp(),
-      });
-
-      alert("Enrolled successfully!");
-      navigate(`/dashboard/market/test-series/${series.id}`);
-    } catch (err) {
-      console.error(err);
-      alert("Enrollment failed");
+  
+ if (authContext?.loading) return;
+    if (!currentUser) {
+      navigate("/login");
+      return;
     }
-    return;
-  }
 
-  // PAID SERIES → Razorpay
-  const res = await loadRazorpay();
-  if (!res) {
-    alert("Razorpay SDK failed to load");
-    return;
-  }
+    
 
-  const options = {
-    key: "rzp_test_S7lSvWtu89c6zD", // test key
-    amount: (series.pricing.amount || 0) * 100,
-    currency: "INR",
-    name: "Examinant",
-    description: `Purchase ${series.name}`,
-    image: "https://examinantt.web.app/logo192.png",
+    // Already purchased → go to details page
+    if (purchasedTestIds.has(series.id)) {
+      navigate(`/dashboard/market/test-series/${series.id}`);
+      return;
+    }
 
-    handler: async function () {
+    // FREE SERIES → Direct enroll
+    if (series.pricing?.type === "free") {
       try {
         await addDoc(collection(db, "users", currentUser.uid, "purchases"), {
           seriesId: series.id,
           type: "series",
           seriesTitle: series.name,
           category: series.examCategory,
-          price: series.pricing.amount,
+          price: 0,
           purchaseDate: serverTimestamp(),
         });
-
-        alert("Payment Successful!");
         navigate(`/dashboard/market/test-series/${series.id}`);
-      } catch (error) {
-        console.error("Post-payment error", error);
-        alert("Payment done but enrollment failed");
+
+        alert("Enrolled successfully!");
+      } catch (err) {
+        console.error(err);
+        alert("Enrollment failed");
       }
-    },
+      return;
+    }
 
-    prefill: {
-      name: currentUser.displayName || "Student",
-      email: currentUser.email || "",
-    },
-    theme: { color: "#3399cc" },
+    // PAID SERIES → Razorpay
+    const res = await loadRazorpay();
+    if (!res) {
+      alert("Razorpay SDK failed to load");
+      return;
+    }
+
+    const options = {
+      key: "rzp_test_S7lSvWtu89c6zD", // test key
+      amount: (series.pricing.amount || 0) * 100,
+      currency: "INR",
+      name: "Examinant",
+      description: `Purchase ${series.name}`,
+      image: "https://examinantt.web.app/logo192.png",
+
+      handler: async function () {
+        try {
+          await addDoc(collection(db, "users", currentUser.uid, "purchases"), {
+            seriesId: series.id,
+            type: "series",
+            seriesTitle: series.name,
+            category: series.examCategory,
+            price: series.pricing.amount,
+            purchaseDate: serverTimestamp(),
+          });
+
+          alert("Payment Successful!");
+          navigate(`/dashboard/market/test-series/${series.id}`);
+        } catch (error) {
+          console.error("Post-payment error", error);
+          alert("Payment done but enrollment failed");
+        }
+      },
+
+      prefill: {
+        name: currentUser.displayName || "Student",
+        email: currentUser.email || "",
+      },
+      theme: { color: "#3399cc" },
+    };
+
+    const paymentObject = new (window as any).Razorpay(options);
+    paymentObject.open();
   };
-
-  const paymentObject = new (window as any).Razorpay(options);
-  paymentObject.open();
-};
-
-   
 
   const filteredTests = tests.filter((test) => {
     // Safe access to name/title
@@ -246,9 +249,21 @@ const StudentMarketPage = () => {
                 : [series.description || "No description available"];
 
             return (
-              <div key={series.id}>
+              <div key={series.id} className="relative">
+                {isOwned && (
+                  <div className="absolute top-2 right-2 z-10">
+                    <span className="flex items-center gap-1 px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full shadow">
+                      <FaCheck className="text-sm" />
+                     Already Purchased
+                    </span>
+                  </div>
+                )}
+
                 <TestSeriesCard
+                
                   title={title}
+                  
+
                   isNew={!!(series as any).isNew}
                   features={features}
                   originalPrice={
@@ -263,14 +278,8 @@ const StudentMarketPage = () => {
                   }
                   colorTheme={series.examCategory === "NEET" ? "green" : "blue"}
                   onExplore={() => handleBuy(series)}
+                  disabled={authContext?.loading}
                 />
-                {isOwned && (
-                  <div className="mt-2 text-center">
-                    <span className="inline-block px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full">
-                      Already Owned
-                    </span>
-                  </div>
-                )}
               </div>
             );
           })}

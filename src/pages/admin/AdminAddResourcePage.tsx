@@ -58,7 +58,7 @@ const AdminAddResourcePage = () => {
         >
             <button
                 onClick={() => navigate('/admin-dashboard/resources')}
-                className="flex items-center gap-2 text-slate-500 hover:text-slate-800 mb-6 transition-colors"
+                className="flex items-center gap-2 text-slate-800 hover:text-slate-800 mb-6 transition-colors"
             >
                 <ArrowLeft size={20} /> Back to Resources
             </button>
@@ -77,7 +77,7 @@ const AdminAddResourcePage = () => {
                             required
                             value={formData.title}
                             onChange={e => setFormData({ ...formData, title: e.target.value })}
-                            className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
+                            className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20  transition-all font-medium"
                             placeholder="e.g. Physics Formula Sheet"
                         />
                     </div>
@@ -87,7 +87,7 @@ const AdminAddResourcePage = () => {
                         <select
                             value={formData.category}
                             onChange={e => setFormData({ ...formData, category: e.target.value })}
-                            className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                            className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 "
                         >
                             <option>General</option>
                             <option>Physics</option>
@@ -131,7 +131,7 @@ const AdminAddResourcePage = () => {
                                 required
                                 value={formData.url}
                                 onChange={e => setFormData({ ...formData, url: e.target.value })}
-                                className="w-full pl-12 pr-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-mono text-sm"
+                                className="w-full pl-12 pr-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20  transition-all font-mono text-sm"
                                 placeholder="https://..."
                             />
                         </div>
@@ -161,10 +161,10 @@ const AdminAddResourcePage = () => {
                                     type="checkbox"
                                     checked={formData.isFree}
                                     onChange={e => setFormData({ ...formData, isFree: e.target.checked, price: e.target.checked ? '0' : formData.price })}
-                                    className="w-5 h-5 text-blue-600 rounded focus:ring-blue-500"
+                                    className="w-5 h-5 text-green-600 rounded focus:ring-green-500"
                                 />
                                 <div>
-                                    <span className="block font-bold text-slate-700">Free Resource</span>
+                                    <span className="block font-bold text-green-700">Free Resource</span>
                                     <span className="text-xs text-slate-500">Accessible to everyone</span>
                                 </div>
                             </label>
@@ -180,7 +180,7 @@ const AdminAddResourcePage = () => {
                                         type="number"
                                         value={formData.price}
                                         onChange={e => setFormData({ ...formData, price: e.target.value })}
-                                        className="w-full pl-8 pr-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500 font-bold text-slate-900"
+                                        className="w-full pl-8 pr-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-green-500 font-bold text-slate-900"
                                         placeholder="Enter Price"
                                     />
                                 </motion.div>
@@ -192,7 +192,7 @@ const AdminAddResourcePage = () => {
                         <button
                             type="submit"
                             disabled={isSubmitting}
-                            className="w-full py-4 bg-blue-600 text-white font-bold text-lg rounded-xl hover:bg-blue-700 shadow-xl shadow-blue-500/20 disabled:opacity-70 transition-all flex items-center justify-center gap-2"
+                            className="w-full py-4 bg-green-600 text-white font-bold text-lg rounded-xl hover:bg-green-500 shadow-xl shadow-blue-500/20 disabled:opacity-70 transition-all flex items-center justify-center gap-2"
                         >
                             <Save size={20} />
                             {isSubmitting ? 'Saving...' : 'Add Resource'}

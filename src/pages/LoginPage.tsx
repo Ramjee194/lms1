@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth, db } from '../firebase';
 import { doc, getDoc } from 'firebase/firestore';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ChevronRight, AlertCircle, Loader2, Mail, Lock, Smartphone, Globe } from 'lucide-react';
 import logo from '../assets/logo.png';
@@ -14,6 +14,7 @@ const LoginPage = () => {
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
+    
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -50,16 +51,16 @@ const LoginPage = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50 flex items-center justify-center p-4">
+        <div className=" bg-gradient-to-br from-white via-white  flex items-center justify-center p-4">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, ease: "easeOut" }}
-                className="bg-white w-full max-w-[1000px] rounded-3xl shadow-2xl overflow-hidden border border-slate-100 flex flex-col md:flex-row min-h-[600px]"
+                className="bg-white max-w-4xl max-h-16 rounded-3xl shadow-2xl overflow-hidden border border-slate-100 flex flex-col md:flex-row min-h-[600px]"
             >
                 {/* Left Side - Graphics for Login */}
-                <div className="hidden md:flex flex-col w-1/2 bg-indigo-900 relative overflow-hidden text-white">
-                    <div className="absolute inset-0 bg-gradient-to-br from-indigo-900/90 to-blue-900/90 z-10" />
+                <div className="hidden md:flex flex-col w-1/2  bg-white relative overflow-hidden text-black cursor-pointer">
+                    <div className="absolute inset-0 bg-gray-100  z-10" />
                     <img
                         src={chartGraphic}
                         alt="Analytics Dashboard"
@@ -68,14 +69,14 @@ const LoginPage = () => {
 
                     {/* Decorative Elements */}
                     <div className="absolute top-12 right-12 bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/20 z-20 animate-pulse-slow">
-                        <Globe className="text-blue-300" size={28} />
+                        <Globe className="text-black" size={28} />
                     </div>
 
                     <div className="absolute bottom-24 left-12 bg-white/10 backdrop-blur-md px-5 py-4 rounded-2xl border border-white/20 z-20 shadow-xl -rotate-2 hover:rotate-0 transition-transform duration-500">
                         <div className="flex items-center gap-4">
-                            <div className="bg-blue-500 rounded-full p-2 shadow-lg shadow-blue-500/40"><Smartphone size={20} className="text-white" /></div>
+                            <div className="bg-slate-500 rounded-full p-2 shadow-lg shadow-blue-500/40"><Smartphone size={20} className="text-black" /></div>
                             <div>
-                                <p className="text-xs text-blue-100 font-medium uppercase tracking-wider">Mobile Ready</p>
+                                <p className="text-xs text-blue-100 bg-gray-200 font-medium uppercase tracking-wider">Mobile Ready</p>
                                 <p className="font-bold text-base">Learn Anywhere</p>
                             </div>
                         </div>
@@ -83,15 +84,15 @@ const LoginPage = () => {
 
                     <div className="relative z-20 flex flex-col justify-center h-full p-16">
                         <div className="mb-8">
-                            <div className="inline-flex items-center gap-2 bg-indigo-800/50 backdrop-blur-md border border-indigo-500/30 rounded-full px-4 py-1.5 text-xs font-bold text-indigo-100 mb-6 uppercase tracking-wider shadow-sm">
-                                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                            <div className="inline-flex items-center gap-2 bg-green-800 backdrop-blur-md border border-indigo-500/30 rounded-full px-4 py-1.5 text-xs font-bold text-indigo-100 mb-6 uppercase tracking-wider shadow-sm">
+                                <span className="w-2 h-2 rounded-full bg-slate-400 animate-pulse"></span>
                                 AI-Powered Learning
                             </div>
                             <h2 className="text-4xl font-extrabold leading-tight mb-6">
-                                Welcome Back to <br />
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-indigo-300">Examinantt</span>
+                                Welcome Back to 
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-black to-indigo-500">Examinantt</span>
                             </h2>
-                            <p className="text-indigo-100/80 text-lg leading-relaxed max-w-sm">
+                            <p className="text-black cursor-pointer text-lg leading-relaxed max-w-sm">
                                 Resume your preparation and track your progress with our detailed analytics.
                             </p>
                         </div>
@@ -165,13 +166,13 @@ const LoginPage = () => {
                                     <input type="checkbox" className="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer" />
                                     <span className="text-slate-600 group-hover:text-slate-800 transition-colors">Remember for 30 days</span>
                                 </label>
-                                <Link to="#" className="font-semibold text-blue-600 hover:text-blue-700 hover:underline">Forgot password?</Link>
+                                <Link to="/forgot-password" className="font-semibold text-cyan-600 hover:text-blue-700 hover:underline">Forgot password?</Link>
                             </div>
 
                             <button
                                 disabled={loading}
                                 type="submit"
-                                className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-blue-500/30 hover:shadow-blue-500/40 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2"
+                                className="w-full   bg-green-500 hover:from-black hover:to-green-500 text-white font-bold py-3.5 rounded shadow-lg shadow-blue-500/30 hover:shadow-blue-500/40 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2"
                             >
                                 {loading ? <Loader2 className="animate-spin" size={20} /> : 'Sign In'}
                                 {!loading && <ChevronRight size={20} />}

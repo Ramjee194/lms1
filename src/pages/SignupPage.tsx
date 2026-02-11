@@ -79,8 +79,8 @@ const SignupPage = () => {
                 className="bg-white w-full max-w-[1100px] rounded-3xl shadow-2xl overflow-hidden border border-slate-100 flex flex-col md:flex-row min-h-[650px]"
             >
                 {/* Left Side - Graphics */}
-                <div className="hidden md:flex flex-col w-5/12 bg-blue-600 relative overflow-hidden text-white">
-                    <div className="absolute inset-0 bg-gradient-to-br from-blue-600/90 to-blue-800/90 z-10" />
+                <div className="hidden md:flex flex-col w-5/12 bg-whitte relative overflow-hidden text-black">
+                    <div className="absolute inset-0  from-red-600/760 bg-gray-50 z-10" />
                     <img
                         src={studentBanner}
                         alt="Student learning"
@@ -96,7 +96,7 @@ const SignupPage = () => {
                         <div className="flex items-center gap-3">
                             <div className="bg-green-500 rounded-full p-1.5 shadow-lg shadow-green-500/40"><CheckCircle size={18} className="text-white" /></div>
                             <div>
-                                <p className="text-xs text-blue-100 font-medium uppercase tracking-wide">Success Rate</p>
+                                <p className="text-xs text-black font-medium uppercase tracking-wide">Success Rate</p>
                                 <p className="font-bold text-xl">98.5%</p>
                             </div>
                         </div>
@@ -104,22 +104,22 @@ const SignupPage = () => {
 
                     <div className="relative z-20 flex flex-col justify-center h-full p-12 lg:p-14">
                         <div className="mb-8">
-                            <div className="inline-block bg-blue-500/30 backdrop-blur-md border border-blue-400/30 rounded-full px-4 py-1.5 text-xs font-bold text-blue-50 mb-6 shadow-sm">
+                            <div className="inline-block bg-green-500 border border-blue-400/30 rounded-full px-4 py-1.5 text-xs font-bold text-blue-50 mb-6 shadow-sm">
                                 🚀 Start your journey today
                             </div>
                             <h2 className="text-4xl font-extrabold leading-tight mb-6">
                                 Master Your Exams<br />with Confidence
                             </h2>
-                            <p className="text-blue-100/90 text-lg leading-relaxed">
+                            <p className="text-black text-lg leading-relaxed">
                                 Join thousands of students who are acing their JEE, NEET, and SSC exams.
                             </p>
                         </div>
 
                         <div className="space-y-4">
                             {['Real-time Analytics', 'Chapter-wise Mocks', 'Expert Material'].map((feature, i) => (
-                                <div key={i} className="flex items-center gap-3 text-blue-50 font-medium group">
+                                <div key={i} className="flex items-center gap-3 text-black font-medium group">
                                     <div className="p-1 rounded-full bg-blue-500/20 group-hover:bg-blue-500/40 transition-colors">
-                                        <CheckCircle size={16} className="text-green-300" />
+                                        <CheckCircle size={16} className="text-gray-900" />
                                     </div>
                                     <span>{feature}</span>
                                 </div>
@@ -271,7 +271,7 @@ const SignupPage = () => {
                             <button
                                 disabled={loading}
                                 type="submit"
-                                className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-blue-500/30 hover:shadow-blue-500/40 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 mt-6"
+                                className="w-full  bg-green-500 hover:from-slate-900 hover:to-green-700 text-white font-bold py-3.5 rounded shadow-lg shadow-blue-500/30 hover:shadow-blue-500/40 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 mt-6"
                             >
                                 {loading ? <Loader2 className="animate-spin" size={20} /> : 'Create Account'}
                                 {!loading && <ChevronRight size={20} />}
@@ -281,7 +281,7 @@ const SignupPage = () => {
                         <div className="mt-8 text-center text-sm font-medium">
                             <p className="text-slate-600">
                                 Already have an account?{' '}
-                                <Link to="/login" className="text-blue-600 font-bold hover:text-blue-700 transition-colors">
+                                <Link to="/login" className="text-green-600 font-bold hover:text-blue-700 transition-colors">
                                     Sign In
                                 </Link>
                             </p>

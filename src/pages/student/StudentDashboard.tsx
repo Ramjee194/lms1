@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { PlayCircle, Clock, Award, BarChart2, TrendingUp, ChevronRight, BookOpen, Loader2 } from 'lucide-react';
+import { PlayCircle, Clock, Award, BarChart2, TrendingUp, ChevronRight, Loader2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import {
@@ -17,6 +17,9 @@ const StudentDashboard = () => {
     const navigate = useNavigate();
     const auth = useAuth();
     const currentUser = auth?.currentUser;
+
+
+
 
     const [stats, setStats] = useState<StudentStats>({
         totalTests: 0,
@@ -159,16 +162,16 @@ const StudentDashboard = () => {
                                 onClick={() => navigate('/dashboard/market')} // Or detail page if exists
                                 className="group bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-blue-200 transition-all duration-300 cursor-pointer"
                             >
-                                <div className="h-32 bg-gradient-to-br from-slate-800 to-slate-900 relative p-6 flex flex-col justify-between">
-                                    <div className="absolute top-0 right-0 p-3 opacity-10">
-                                        <BookOpen size={80} className="text-white" />
+                                <div className="h-38 bg-gradient-to-br  relative p-6 flex flex-col justify-between">
+                                    <div className="absolute top-0 right-0 p-4 ">
+                                        <img src="https://www.blockchain-council.org/wp-content/uploads/2025/01/Best-AI-Courses-1.webp" alt="" />
                                     </div>
-                                    <span className="inline-block px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-xs font-medium text-white w-fit border border-white/20">
+                                    <span className="inline-block px-3 py-1  bg-white/10 backdrop-blur-md rounded-full text-xs font-medium text-white w-fit border border-white/20">
                                         {series.category || 'General'}
                                     </span>
                                 </div>
                                 <div className="p-5 space-y-4">
-                                    <h3 className="font-bold text-lg text-slate-800 group-hover:text-blue-600 transition-colors line-clamp-1">
+                                    <h3 className="font-bold text-lg text-slate-800 group-hover:text-slate-700 transition-colors line-clamp-1">
                                         {series.title}
                                     </h3>
                                     <div className="flex items-center gap-4 text-slate-500 text-sm">
@@ -185,7 +188,7 @@ const StudentDashboard = () => {
                                         <span className="text-2xl font-bold text-slate-800">
                                             {series.price === 0 ? 'Free' : `₹${series.price}`}
                                         </span>
-                                        <span className="px-4 py-2 bg-slate-900 text-white text-sm font-semibold rounded-lg hover:bg-blue-600 transition-colors shadow-lg shadow-slate-200">
+                                        <span className="px-4 py-2 bg-green-800 text-white text-sm font-semibold rounded-lg hover:bg-green-700 transition-colors shadow-lg shadow-slate-200">
                                             View Details
                                         </span>
                                     </div>

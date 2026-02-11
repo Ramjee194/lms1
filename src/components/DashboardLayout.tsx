@@ -10,7 +10,7 @@ import {
     Users,
     Menu,
     X,
-    Bell,
+    
     BookMarked,
     FolderTree,
     ListChecks
@@ -80,7 +80,7 @@ const DashboardLayout = ({ children, role }: DashboardLayoutProps) => {
             {/* Sidebar */}
             <aside
                 className={`
-                    fixed md:sticky top-0 h-screen w-72 
+                    fixed md:sticky top-0 h-screen w-96 
                     ${isDarkTheme ? 'bg-[#111827] border-slate-800' : 'bg-white border-slate-200'}
                     border-r z-50 transition-transform duration-300 ease-in-out
                     ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
@@ -90,11 +90,11 @@ const DashboardLayout = ({ children, role }: DashboardLayoutProps) => {
                 {/* Logo Area */}
                 <div className="px-6 py-8 flex items-center gap-3">
                     <div className="relative group">
-                        <div className="absolute -inset-1 bg-gradient-to-r from-orange-600 to-amber-600 rounded-xl blur opacity-25 group-hover:opacity-50 transition duration-200"></div>
+                        <div className="absolute -inset-1 bg-gradient-to-r from-white  rounded-xl blur opacity-25 group-hover:opacity-50 transition duration-200"></div>
                         <img src={logo} alt="Logo" className={`relative w-10 h-10 rounded-xl shadow-lg p-1 ${isDarkTheme ? 'bg-[#0B0F19]' : 'bg-white'}`} />
                     </div>
                     <div>
-                        <h2 className={`text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r ${isDarkTheme ? 'from-white to-slate-400' : 'from-slate-800 to-slate-600'} tracking-tight`}>
+                        <h2 className={`text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r ${isDarkTheme ? 'from-white to-slate-400' : 'from-slate-900 to-slate-800'} tracking-tight`}>
                             Examinantt
                         </h2>
                         <p className={`text-[10px] uppercase tracking-widest font-bold ${isDarkTheme ? 'text-slate-500' : 'text-slate-400'}`}>
@@ -120,10 +120,10 @@ const DashboardLayout = ({ children, role }: DashboardLayoutProps) => {
                             to={link.path}
                             onClick={() => setIsSidebarOpen(false)}
                             className={({ isActive }) => `
-                                relative group flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all duration-300 font-medium overflow-hidden
+                                relative group flex items-center gap-3 px-4 py-3.5  transition-all duration-300 font-medium overflow-hidden
                                 ${isActive
-                                    ? 'bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow-lg shadow-orange-500/20 translate-x-1'
-                                    : `${isDarkTheme ? 'text-slate-400 hover:bg-slate-800/50 hover:text-white' : 'text-slate-600 hover:bg-slate-50 hover:text-orange-600'} hover:translate-x-1`
+                                    ? 'bg-gradient-to-r from-blue-50/90 to-amber-50/80 text-black cursor-pointer shadow-full shadow-orange-500/20 translate-x-1'
+                                    : `${isDarkTheme ? 'text-slate-400 hover:bg-slate-800/50 hover:text-white' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-700'} hover:translate-x-1`
                                 }
                             `}
                         >
@@ -134,7 +134,7 @@ const DashboardLayout = ({ children, role }: DashboardLayoutProps) => {
                                         <div className="absolute inset-0 bg-gradient-to-r from-orange-400/20 to-transparent mix-blend-overlay"></div>
                                     )}
 
-                                    <span className={`relative z-10 transition-transform duration-300 ${isActive ? 'scale-110' : 'group-hover:scale-110'}`}>
+                                    <span className={`relative z-10  transition-transform duration-300 ${isActive ? 'scale-110' : 'group-hover:scale-110'}`}>
                                         {link.icon}
                                     </span>
                                     <span className="relative z-10">{link.label}</span>
@@ -154,7 +154,7 @@ const DashboardLayout = ({ children, role }: DashboardLayoutProps) => {
                     <div className={`p-4 rounded-2xl border backdrop-blur-sm ${isDarkTheme ? 'bg-slate-800/20 border-slate-800' : 'bg-slate-50/50 border-slate-100'}`}>
                         <button
                             onClick={handleLogout}
-                            className={`w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl transition-all duration-300 font-semibold group shadow-sm ${isDarkTheme ? 'text-red-400 hover:text-white hover:bg-red-500/20' : 'text-red-600 hover:text-white hover:bg-red-500'} hover:shadow-lg`}
+                            className={`w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl transition-all duration-300 font-semibold group shadow-sm ${isDarkTheme ? 'text-green-400 hover:text-white hover:bg-red-100/20' : 'text-slate-900/90 hover:text-slate-800 hover:bg-gray-100'} hover:shadow-lg`}
                         >
                             <LogOut size={18} className="transition-transform group-hover:-translate-x-1" />
                             <span>Sign Out</span>
@@ -182,10 +182,7 @@ const DashboardLayout = ({ children, role }: DashboardLayoutProps) => {
                     </div>
 
                     <div className="flex items-center gap-4">
-                        <button className={`relative p-2 rounded-full transition-colors ${isDarkTheme ? 'text-slate-400 hover:text-white hover:bg-slate-800' : 'text-slate-400 hover:text-slate-600 hover:bg-slate-100'}`}>
-                            <Bell size={20} />
-                            <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-inherit"></span>
-                        </button>
+                       
                         <div className={`flex items-center gap-3 pl-4 border-l ${isDarkTheme ? 'border-slate-800' : 'border-slate-200'}`}>
                             <div className="text-right hidden sm:block">
                                 <p className={`text-sm font-semibold leading-none ${isDarkTheme ? 'text-white' : 'text-slate-700'}`}>{currentUser?.displayName || 'User'}</p>

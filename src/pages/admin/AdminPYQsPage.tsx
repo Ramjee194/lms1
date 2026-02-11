@@ -64,7 +64,7 @@ const AdminPYQsPage = () => {
                 </div>
                 <button
                     onClick={() => navigate('/admin-dashboard/pyqs/new')}
-                    className="flex items-center gap-2 px-6 py-2.5 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/20"
+                    className="flex items-center gap-2 px-6 py-2.5 bg-green-700 text-white font-bold rounded-xl hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/20"
                 >
                     <Plus size={20} /> Add PYQ
                 </button>

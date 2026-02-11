@@ -118,10 +118,10 @@ const AdminDashboard = () => {
                 {/* Header */}
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                     <div>
-                        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-                            Welcome Back, <span className="text-orange-600">Admin</span>
+                        <h1 className="text-3xl ml-4 font-bold tracking-tight text-slate-900">
+                            Welcome Back, <span className="text-orange-500">Admin</span>
                         </h1>
-                        <p className="text-slate-500 mt-1">Here's what's happening with your platform today.</p>
+                        <p className="text-slate-500 mt-1 ml-4">Here's what's happening with your platform today.</p>
                     </div>
                     <div className="px-4 py-2 bg-white rounded-xl border border-slate-200 text-sm font-bold text-slate-600 shadow-sm">
                         {new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}

@@ -260,19 +260,19 @@ const AdminChaptersPage = () => {
                 <div className="flex gap-3">
                     <button
                         onClick={() => downloadTemplate('chapters')}
-                        className="flex items-center gap-2 px-4 py-2.5 bg-green-600 text-white font-semibold rounded-xl hover:bg-green-700 transition-colors"
+                        className="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 text-slate-600   font-semibold rounded-xl hover:bg-green-700 transition-colors"
                     >
                         <Download size={18} /> Template
                     </button>
                     <button
                         onClick={() => setIsImporting(true)}
-                        className="flex items-center gap-2 px-4 py-2.5 bg-purple-600 text-white font-semibold rounded-xl hover:bg-purple-700 transition-colors"
+                        className="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 text-slate-600  font-semibold rounded-xl hover:bg-purple-700 transition-colors"
                     >
                         <Upload size={18} /> Import CSV
                     </button>
                     <button
                         onClick={() => setIsCreating(true)}
-                        className="flex items-center gap-2 px-6 py-2.5 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/20"
+                        className="flex items-center gap-2 px-6 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 text-slate-600  font-bold rounded-xl hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/20"
                     >
                         <Plus size={20} />
                         Create Chapter
@@ -282,23 +282,23 @@ const AdminChaptersPage = () => {
 
             {/* Statistics */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-4 rounded-xl border border-blue-200">
+                <div className="bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 text-slate-600  p-4 rounded-xl border border-blue-200">
                     <div className="text-3xl font-bold text-blue-600">{chapters.length}</div>
                     <div className="text-sm text-slate-600 mt-1">Total Chapters</div>
                 </div>
-                <div className="bg-gradient-to-br from-green-50 to-emerald-50 p-4 rounded-xl border border-green-200">
+                <div className="bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 text-slate-600  p-4 rounded-xl border border-green-200">
                     <div className="text-3xl font-bold text-green-600">
                         {chapters.filter(t => t.subject === 'Physics').length}
                     </div>
                     <div className="text-sm text-slate-600 mt-1">Physics</div>
                 </div>
-                <div className="bg-gradient-to-br from-purple-50 to-violet-50 p-4 rounded-xl border border-purple-200">
+                <div className="bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 text-slate-600  p-4 rounded-xl border border-purple-200">
                     <div className="text-3xl font-bold text-purple-600">
                         {chapters.filter(t => t.subject === 'Chemistry').length}
                     </div>
                     <div className="text-sm text-slate-600 mt-1">Chemistry</div>
                 </div>
-                <div className="bg-gradient-to-br from-orange-50 to-amber-50 p-4 rounded-xl border border-orange-200">
+                <div className="  bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 text-slate-600  p-4 rounded-xl border border-orange-200">
                     <div className="text-3xl font-bold text-orange-600">
                         {chapters.filter(t => t.subject === 'Mathematics').length}
                     </div>
@@ -316,7 +316,7 @@ const AdminChaptersPage = () => {
                             placeholder="Search topics..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500"
+                            className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-green-100"
                         />
                     </div>
                     <select

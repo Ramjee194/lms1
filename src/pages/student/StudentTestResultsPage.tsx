@@ -14,6 +14,8 @@ interface TestAttempt {
     correctAnswers: number;
     attemptDate: any;
     duration?: number;
+    
+    
 }
 
 const StudentTestResultsPage = () => {
@@ -98,7 +100,7 @@ const StudentTestResultsPage = () => {
     if (isLoading) {
         return (
             <div className="flex items-center justify-center min-h-screen">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-200"></div>
             </div>
         );
     }
@@ -239,7 +241,7 @@ const StudentTestResultsPage = () => {
                                             </td>
                                             <td className="px-6 py-4 text-right">
                                                 <button
-                                                    className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-700 font-semibold text-sm"
+                                                    className="inline-flex items-center gap-1 text-green-600 hover:text-green-700 font-semibold text-sm"
                                                     onClick={() => navigate(`/dashboard/results/${attempt.id}`)}
                                                 >
                                                     View Details

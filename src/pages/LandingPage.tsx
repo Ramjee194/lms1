@@ -54,7 +54,7 @@ const LandingPage = () => {
                     <div className="text-center mb-16">
                         <span className="text-xs font-bold text-[#1D64D0] tracking-widest uppercase mb-2 block">Trending Products</span>
                         <h3 className="text-3xl md:text-5xl font-extrabold text-[#0B4F97]">Test Series</h3>
-                        <div className="w-20 h-1.5 bg-[#1D64D0] mx-auto mt-6 rounded-full"></div>
+                        <div className="w-20 h-1.5 bg-green-500 mx-auto mt-6 rounded-full"></div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

@@ -71,13 +71,13 @@ const AdminResourcesPage = () => {
                 </div>
                 <button
                     onClick={() => navigate('/admin-dashboard/resources/new')}
-                    className="flex items-center gap-2 px-6 py-2.5 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/20"
+                    className="flex items-center gap-2 px-6 py-2.5 bg-green-600 text-white font-bold rounded-xl hover:bg-green-500 transition-colors shadow-lg shadow-blue-500/20"
                 >
                     <Plus size={20} /> Add Resource
                 </button>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div className="bg-white rounded-2xl border border-green-200 shadow-sm overflow-hidden">
                 <div className="p-4 border-b border-slate-200">
                     <div className="relative max-w-md">
                         <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -86,14 +86,14 @@ const AdminResourcesPage = () => {
                             placeholder="Search resources..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500"
+                            className="w-full pl-10 pr-4 py-2 border border-green-200 rounded-lg focus:outline-none "
                         />
                     </div>
                 </div>
 
                 <div className="overflow-x-auto">
                     <table className="w-full text-left">
-                        <thead className="bg-slate-50/50 text-slate-500 text-xs font-bold uppercase tracking-wider">
+                        <thead className="bg-gray-50 text-slate-500 text-xs font-bold uppercase tracking-wider">
                             <tr>
                                 <th className="px-6 py-4">Title</th>
                                 <th className="px-6 py-4">Category</th>

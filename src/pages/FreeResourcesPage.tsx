@@ -19,7 +19,7 @@ interface Resource {
     price?: number;
 }
 
-const FreeResourcesPage = () => {
+const FreeResourcesPage = () => {z
     const [resources, setResources] = useState<Resource[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [isProcessingId, setIsProcessingId] = useState<string | null>(null);

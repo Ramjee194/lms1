@@ -117,7 +117,7 @@ const AdminAddPYQPage = () => {
                             required
                             value={formData.title}
                             onChange={e => setFormData({ ...formData, title: e.target.value })}
-                            className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
+                            className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20  transition-all font-medium"
                             placeholder="e.g. JEE Mains 2023 Shift 1 Analysis"
                         />
                     </div>
@@ -163,10 +163,10 @@ const AdminAddPYQPage = () => {
                                     onChange={() => setFormData({ ...formData, type: 'pdf' })}
                                     className="hidden"
                                 />
-                                <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${formData.type === 'pdf' ? 'border-blue-600' : 'border-slate-300'}`}>
-                                    {formData.type === 'pdf' && <div className="w-2.5 h-2.5 bg-blue-600 rounded-full" />}
+                                <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${formData.type === 'pdf' ? 'border-green-600' : 'border-slate-300'}`}>
+                                    {formData.type === 'pdf' && <div className="w-2.5 h-2.5 bg-green-600 rounded-full" />}
                                 </div>
-                                <span className={`font-bold ${formData.type === 'pdf' ? 'text-blue-700' : 'text-slate-600'}`}>PDF Document</span>
+                                <span className={`font-bold ${formData.type === 'pdf' ? 'text-black-700' : 'text-slate-600'}`}>PDF Document</span>
                             </label>
                             <label className={`flex-1 flex items-center gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${formData.type === 'test' ? 'border-purple-500 bg-purple-50' : 'border-slate-200 hover:border-slate-300 bg-white'}`}>
                                 <input
@@ -271,7 +271,7 @@ const AdminAddPYQPage = () => {
                         <button
                             type="submit"
                             disabled={isSubmitting}
-                            className="w-full py-4 bg-blue-600 text-white font-bold text-lg rounded-xl hover:bg-blue-700 shadow-xl shadow-blue-500/20 disabled:opacity-70 transition-all flex items-center justify-center gap-2"
+                            className="w-full py-4 bg-green-600 text-white font-bold text-lg rounded-xl hover:bg-green-500 shadow-xl shadow-blue-500/20 disabled:opacity-70 transition-all flex items-center justify-center gap-2"
                         >
                             <Save size={20} />
                             {isSubmitting ? 'Creating...' : 'Create PYQ Resource'}

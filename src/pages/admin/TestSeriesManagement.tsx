@@ -202,17 +202,18 @@ const TestSeriesManagement = () => {
                     <p className="text-slate-500 mt-1">Create and manage premium test series for your students</p>
                 </div>
                 <div className="flex gap-3">
-                    <button
-                        onClick={() => navigate('/admin-dashboard/create-test')}
-                        className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold rounded-xl hover:shadow-lg hover:shadow-purple-500/30 transform hover:-translate-y-0.5 transition-all duration-200"
-                    >
-                        <Plus size={20} /> Create New Test
-                    </button>
+                   
                     <button
                         onClick={() => setIsCreating(true)}
-                        className="flex items-center gap-2 px-6 py-2.5 bg-white text-slate-700 font-bold rounded-xl border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm"
+                        className="flex items-center gap-2 px-6 py-4 bg-white text-slate-700 font-bold rounded-xl border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm text-xs"
                     >
                         <Plus size={20} /> Create Test Series
+                    </button>
+                     <button
+                        onClick={() => navigate('/admin-dashboard/create-test')}
+                        className="flex items-center gap-2 px-6 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 text-slate-600 font-bold rounded-xl hover:shadow-lg hover:shadow-purple-500/30 transform hover:-translate-y-0.5 transition-all duration-200 text-xs font-bold"
+                    >
+                        <Plus size={20} /> Create New Test
                     </button>
                 </div>
             </div>
@@ -262,7 +263,7 @@ const TestSeriesManagement = () => {
                 </div>
             ) : filteredSeries.length === 0 ? (
                 <div className="text-center py-20 bg-white rounded-2xl border-2 border-dashed border-slate-200">
-                    <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-12 h-12 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4">
                         <Search className="text-slate-300" size={32} />
                     </div>
                     <h3 className="text-lg font-bold text-slate-800">No test series found</h3>
@@ -279,10 +280,13 @@ const TestSeriesManagement = () => {
                             className="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 overflow-hidden group"
                         >
                             {/* Card Header image placeholder or gradient */}
-                            <div className={`h-32 p-6 relative overflow-hidden ${series.examCategory === 'JEE' ? 'bg-gradient-to-br from-blue-600 to-indigo-700' :
-                                    series.examCategory === 'NEET' ? 'bg-gradient-to-br from-emerald-500 to-teal-700' :
-                                        'bg-gradient-to-br from-purple-600 to-pink-700'
+                            
+                            <div className={`h-32 p-1 relative overflow-hidden ${series.examCategory === 'JEE' ? '' :
+                                    series.examCategory === 'NEET' ? ' ' :
+                                        ''
                                 }`}>
+                                    <img src="https://www.incimages.com/uploaded_files/image/1920x1080/getty_933383882_2000133420009280345_410292.jpg" alt="" className='rounded-lg' />
+                                    
                                 {/* Abstract Shapes */}
                                 <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none"></div>
                                 <div className="absolute bottom-0 left-0 w-24 h-24 bg-black/10 rounded-full blur-xl -ml-10 -mb-5 pointer-events-none"></div>
@@ -308,6 +312,7 @@ const TestSeriesManagement = () => {
                                 <p className="text-slate-500 text-sm line-clamp-2 mb-6 h-10 leading-relaxed">
                                     {series.description}
                                 </p>
+                                
 
                                 <div className="flex items-center justify-between pt-4 border-t border-slate-100">
                                     <div className="flex items-center gap-4 text-sm font-medium text-slate-600">
@@ -518,7 +523,7 @@ const TestSeriesManagement = () => {
                                     type="button"
                                     onClick={editingSeries ? handleUpdate : handleCreate}
                                     disabled={isSubmitting || !formData.name || !formData.description}
-                                    className="flex-1 px-6 py-2.5 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                                    className="flex-1 px-6 py-2.5 bg-green-600 text-white font-bold rounded-lg hover:bg-green-700 shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
                                 >
                                     {isSubmitting ? (
                                         <>
