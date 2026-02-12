@@ -29,7 +29,9 @@ const LoginPage = () => {
 
         try {
             const userCredential = await signInWithEmailAndPassword(auth, email, password);
+            console.log(userCredential)
             const userDoc = await getDoc(doc(db, 'users', userCredential.user.uid));
+            console.log(userDoc)
 
             if (userDoc.exists()) {
                 const userData = userDoc.data();

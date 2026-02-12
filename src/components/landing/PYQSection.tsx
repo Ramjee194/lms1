@@ -83,7 +83,7 @@ const PYQSection = () => {
 
                                     <button
                                         onClick={() => navigate('/pyqs')}
-                                        className="w-full py-4 rounded-xl border-2 border-gray-600 text-black font-black text-sm uppercase tracking-widest hover:bg-[#1D64D0] hover:text-white transition-all flex items-center justify-center gap-2"
+                                        className="w-full py-4 rounded-xl border-2 border-gray-600 text-black font-black text-sm uppercase tracking-widest hover:bg-amber-600 hover:text-white transition-all flex items-center justify-center gap-2"
                                     >
                                         Explore More <ArrowRight size={18} />
                                     </button>

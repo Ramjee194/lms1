@@ -9,7 +9,9 @@ interface AuthContextType {
     userRole: 'student' | 'admin' | null;
 }
 
+
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
 
 export function useAuth() {
     return useContext(AuthContext);
