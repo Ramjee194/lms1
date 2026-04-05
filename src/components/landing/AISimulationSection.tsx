@@ -1,12 +1,11 @@
-import React from "react";
+
 import {
   MousePointer2,
   Clock,
   FileText,
   BarChart3,
   PieChart as PieChartIcon,
-  AlertCircle,
-  CheckCircle,
+  
   Zap,
   ShieldCheck,
 } from "lucide-react";
