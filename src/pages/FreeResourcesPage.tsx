@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { useState, useEffect } from 'react';
 import PageLayout from '../components/landing/PageLayout';
 import { FileText, Download, PlayCircle, Loader2, Lock, ExternalLink } from 'lucide-react';

@@ -1,6 +1,6 @@
-import React from 'react';
+
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, CheckCircle, Clock, Star, Zap } from 'lucide-react';
+import { ArrowRight, CheckCircle, Clock, Star} from 'lucide-react';
 
 const SocialProof = () => {
   const navigate = useNavigate();

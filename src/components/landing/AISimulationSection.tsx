@@ -230,7 +230,7 @@ const AISimulationSection = () => {
   );
 };
 
-const ArrowRight = ({ size }) => (
+const ArrowRight = ({ size }: { size: number }) => (
   <svg
     width={size}
     height={size}
